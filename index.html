@@ -127,8 +127,18 @@
             transform: translateY(-2px);
         }
 
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         .btn-secondary {
             background: #6c757d;
+        }
+
+        .btn-danger {
+            background: #dc3545;
         }
 
         /* Dashboard */
@@ -158,6 +168,200 @@
             font-weight: bold;
         }
 
+        /* Settings Section */
+        .settings-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .setting-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #e9ecef;
+        }
+
+        .setting-card h3 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+            margin-left: 10px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Camera Section */
+        .camera-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .camera-disabled {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #ffc107;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #cameraVideo {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .camera-controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .camera-controls .btn {
+            margin: 5px;
+        }
+
+        .workout-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 3px solid #667eea;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-card .photo-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        .photo-card .delete-photo {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .week-progress {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .week-progress h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
         /* Friends Section */
         .friend-controls {
             display: flex;
@@ -177,7 +381,7 @@
 
         .friends-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 15px;
         }
 
@@ -199,20 +403,31 @@
             margin-bottom: 10px;
         }
 
-        .streak {
-            display: inline-block;
-            background: #ff6b6b;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: 600;
+        .friend-progress {
+            margin-top: 15px;
             font-size: 14px;
+            color: #6c757d;
+        }
+
+        .friend-progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .friend-progress-fill {
+            height: 100%;
+            background: #28a745;
+            transition: width 0.3s;
         }
 
         .friend-card button {
             margin-top: 10px;
             padding: 8px 15px;
-            background: #667eea;
+            background: #dc3545;
             color: white;
             border: none;
             border-radius: 6px;
@@ -378,6 +593,15 @@
             margin-bottom: 10px;
         }
 
+        .alert {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
         @media (max-width: 768px) {
             .header h1 {
                 font-size: 1.8em;
@@ -390,6 +614,10 @@
 
             .dashboard-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .workout-photos {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
             }
         }
     </style>
@@ -404,9 +632,11 @@
         <div class="nav">
             <button class="nav-btn active" onclick="showSection('setup')">Setup Profile</button>
             <button class="nav-btn" onclick="showSection('dashboard')">Dashboard</button>
+            <button class="nav-btn" onclick="showSection('camera')">📸 Workout Tracker</button>
             <button class="nav-btn" onclick="showSection('friends')">Friends & Streaks</button>
             <button class="nav-btn" onclick="showSection('sports')">Sports Profile</button>
             <button class="nav-btn" onclick="showSection('water')">Water Tracker</button>
+            <button class="nav-btn" onclick="showSection('settings')">⚙️ Settings</button>
         </div>
 
         <div class="content">
@@ -452,16 +682,16 @@
                 </div>
                 <div class="dashboard-grid">
                     <div class="stat-card">
-                        <h3>Current Streak</h3>
-                        <div class="value" id="currentStreak">0 days</div>
+                        <h3>This Week's Progress</h3>
+                        <div class="value" id="weekProgress">0/0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Workouts</h3>
+                        <div class="value" id="totalWorkouts">0</div>
                     </div>
                     <div class="stat-card">
                         <h3>Total Friends</h3>
                         <div class="value" id="totalFriends">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Sports Played</h3>
-                        <div class="value" id="totalSports">0</div>
                     </div>
                     <div class="stat-card">
                         <h3>Water Today</h3>
@@ -470,9 +700,79 @@
                 </div>
             </div>
 
+            <!-- Camera/Workout Tracker Section -->
+            <div id="camera" class="section">
+                <h2 style="margin-bottom: 20px; color: #495057; text-align: center;">📸 Workout Selfie Tracker</h2>
+                
+                <div id="cameraDisabledMessage" class="camera-disabled">
+                    <h3 style="color: #856404; margin-bottom: 10px;">Camera Access Disabled</h3>
+                    <p>Please enable camera access in Settings to track your workouts with selfies!</p>
+                    <button class="btn" onclick="showSection('settings')" style="margin-top: 15px;">Go to Settings</button>
+                </div>
+
+                <div id="cameraEnabled" class="camera-container" style="display: none;">
+                    <div class="week-progress">
+                        <h3>Weekly Goal Progress</h3>
+                        <p id="weekGoalText">Complete <strong id="goalAmount">0</strong> workout selfies this week!</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%;">0/0</div>
+                        </div>
+                    </div>
+
+                    <div class="video-container" id="videoContainer" style="display: none;">
+                        <video id="cameraVideo" autoplay playsinline></video>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button class="btn" id="startCameraBtn" onclick="startCamera()">Start Camera</button>
+                        <button class="btn" id="takePictureBtn" onclick="takePicture()" style="display: none;">Take Workout Selfie 📸</button>
+                        <button class="btn btn-secondary" id="stopCameraBtn" onclick="stopCamera()" style="display: none;">Stop Camera</button>
+                    </div>
+
+                    <canvas id="photoCanvas" style="display: none;"></canvas>
+
+                    <div class="workout-photos">
+                        <h3 style="grid-column: 1/-1; color: #495057;">This Week's Workout Selfies</h3>
+                        <div id="workoutPhotos" style="grid-column: 1/-1; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="section">
+                <h2 style="margin-bottom: 20px; color: #495057;">Settings</h2>
+                <div class="settings-container">
+                    <div class="setting-card">
+                        <h3>Camera & Workout Tracking</h3>
+                        <div class="setting-row">
+                            <span>Enable Camera Access</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="cameraToggle" onchange="toggleCamera()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>Weekly Workout Goal (Number of selfies required per week)</label>
+                            <input type="number" id="weeklyGoal" value="3" min="1" max="7" onchange="updateWeeklyGoal()">
+                        </div>
+                        <p style="color: #6c757d; font-size: 14px; margin-top: 10px;">
+                            Set how many workout selfies you need to take each week to meet your goal. Each selfie represents one training session.
+                        </p>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>About Workout Tracking</h3>
+                        <p style="color: #6c757d; line-height: 1.6;">
+                            Track your workouts by taking selfies during your training sessions. Your weekly goal resets every Monday. 
+                            Share your progress with friends and keep each other accountable!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Friends Section -->
             <div id="friends" class="section">
-                <h2 style="margin-bottom: 20px; color: #495057;">Friends & Accountability Streaks</h2>
+                <h2 style="margin-bottom: 20px; color: #495057;">Friends & Weekly Goals</h2>
                 <div class="friend-controls">
                     <input type="text" id="friendName" placeholder="Enter friend's name">
                     <button class="btn" onclick="addFriend()">Add Friend</button>
@@ -534,7 +834,10 @@
         let friends = [];
         let sports = [];
         let waterLog = [];
-        let currentStreak = 0;
+        let workoutPhotos = [];
+        let weeklyGoal = 3;
+        let cameraEnabled = false;
+        let stream = null;
 
         function showSection(sectionId) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -542,6 +845,10 @@
             
             document.getElementById(sectionId).classList.add('active');
             event.target.classList.add('active');
+
+            if (sectionId === 'camera') {
+                updateCameraSection();
+            }
         }
 
         function saveProfile() {
@@ -558,11 +865,9 @@
 
             userData = { name, age, gender, weight, height };
             
-            // Calculate BMI
             const heightM = height / 100;
             const bmi = weight / (heightM * heightM);
             
-            // Generate recommendations
             let recommendations = generateWorkoutRecommendations(age, gender, bmi);
             displayRecommendations(recommendations);
             
@@ -572,11 +877,11 @@
         }
 
         function generateWorkoutRecommendations(age, gender, bmi) {
-            let weekly = 150; // minutes
+            let weekly = 150;
             let daily = Math.round(weekly / 7);
             
             if (age < 18) {
-                weekly = 420; // 60 min per day
+                weekly = 420;
                 daily = 60;
             } else if (age > 65) {
                 weekly = 150;
@@ -606,133 +911,20 @@
             document.getElementById('recommendations').style.display = 'block';
         }
 
-        function addFriend() {
-            const name = document.getElementById('friendName').value.trim();
-            if (!name) {
-                alert('Please enter a friend name');
-                return;
+        // Camera Functions
+        function toggleCamera() {
+            cameraEnabled = document.getElementById('cameraToggle').checked;
+            updateCameraSection();
+            if (!cameraEnabled && stream) {
+                stopCamera();
             }
-            
-            friends.push({ name, streak: 0 });
-            document.getElementById('friendName').value = '';
-            renderFriends();
-            updateStats();
         }
 
-        function renderFriends() {
-            const list = document.getElementById('friendsList');
-            list.innerHTML = friends.map((f, i) => `
-                <div class="friend-card">
-                    <h3>${f.name}</h3>
-                    <div class="streak">🔥 ${f.streak} day streak</div>
-                    <div style="margin-top: 15px;">
-                        <button onclick="incrementStreak(${i})">+ Add Training Day</button>
-                        <button style="background: #dc3545; margin-left: 5px;" onclick="removeFriend(${i})">Remove</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function incrementStreak(index) {
-            friends[index].streak++;
-            renderFriends();
-            updateStats();
-        }
-
-        function removeFriend(index) {
-            friends.splice(index, 1);
-            renderFriends();
-            updateStats();
-        }
-
-        function addSport() {
-            const sport = document.getElementById('sportName').value.trim();
-            const team = document.getElementById('teamName').value.trim();
-            const years = document.getElementById('sportYears').value.trim();
-            
-            if (!sport || !team || !years) {
-                alert('Please fill in all fields');
-                return;
-            }
-            
-            sports.push({ sport, team, years });
-            document.getElementById('sportName').value = '';
-            document.getElementById('teamName').value = '';
-            document.getElementById('sportYears').value = '';
-            renderSports();
-            updateStats();
-        }
-
-        function renderSports() {
-            const list = document.getElementById('sportsHistory');
-            list.innerHTML = sports.map((s, i) => `
-                <div class="sport-item">
-                    <div>
-                        <h3>${s.sport}</h3>
-                        <p style="color: #6c757d;">${s.team} • ${s.years}</p>
-                    </div>
-                    <button onclick="removeSport(${i})">Remove</button>
-                </div>
-            `).join('');
-        }
-
-        function removeSport(index) {
-            sports.splice(index, 1);
-            renderSports();
-            updateStats();
-        }
-
-        function updateWaterLevel() {
-            const value = document.getElementById('waterRange').value;
-            const fillHeight = (value / 1000) * 100;
-            document.getElementById('waterFill').style.height = fillHeight + '%';
-            document.getElementById('waterAmount').textContent = value + ' ml';
-        }
-
-        function logWater() {
-            const amount = parseInt(document.getElementById('waterRange').value);
-            const drink = document.getElementById('drinkType').value;
-            
-            if (amount === 0) {
-                alert('Please set an amount first');
-                return;
-            }
-            
-            const time = new Date().toLocaleTimeString();
-            waterLog.push({ amount, drink, time });
-            
-            renderWaterLog();
-            updateStats();
-            
-            document.getElementById('waterRange').value = 0;
-            updateWaterLevel();
-        }
-
-        function renderWaterLog() {
-            const log = document.getElementById('waterLog');
-            log.innerHTML = waterLog.map(w => `
-                <div class="water-entry">
-                    <div>
-                        <strong>${w.amount} ml</strong> of ${w.drink}
-                    </div>
-                    <div style="color: #6c757d; font-size: 14px;">${w.time}</div>
-                </div>
-            `).join('');
-        }
-
-        function updateStats() {
-            document.getElementById('totalFriends').textContent = friends.length;
-            document.getElementById('totalSports').textContent = sports.length;
-            
-            const totalWater = waterLog.reduce((sum, w) => sum + w.amount, 0);
-            document.getElementById('waterToday').textContent = totalWater + ' ml';
-            
-            const maxStreak = friends.length > 0 ? Math.max(...friends.map(f => f.streak)) : 0;
-            document.getElementById('currentStreak').textContent = maxStreak + ' days';
-        }
-
-        // Initialize
-        updateWaterLevel();
-    </script>
-</body>
-</html>
+        function updateCameraSection() {
+            if (cameraEnabled) {
+                document.getElementById('cameraDisabledMessage').style.display = 'none';
+                document.getElementById('cameraEnabled').style.display = 'block';
+                updateWeekProgress();
+            } else {
+                document.getElementById('cameraDisabledMessage').style.display = 'block';
+                document.getElementById('cameraEnabled').style.display
